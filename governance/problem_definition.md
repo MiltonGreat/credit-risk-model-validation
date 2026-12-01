@@ -1,120 +1,181 @@
 ---
-Artifact ID: LC-A01-PDR
-Version: 1.2
-Run ID: 20261118_132900
-Document Title: Problem Definition Record
-Project: Lending Club Consumer Credit Risk Model Validation
+artifact_id: LC-A01-PDR
+version: 2.0
+status: pre-registration
+project: Lending Club Consumer Credit Risk Model Validation
+document_title: Problem Definition Record
 ---
 
-# Problem Definition Record (A01)
+# LC-A01-PDR — Problem Definition Record
 
-This is the document that states why the model exists. It answers seven questions:
+> **What this document is.** This is the pre-registration record for the Lending Club consumer credit risk *validation* engagement. It fixes the problem, the intended use, the population, the target, the success criteria, and the boundary — *before* any analysis is run. It deliberately contains no measured results, no pass/fail determinations, and no findings. Those live in the downstream documents named in §10. A PDR that contains its own results cannot demonstrate that its criteria were pre-registered.
 
-**1. What business problem does the model address?**
+---
 
-The bank's collections team has limited resources and a large book of current loans. It needs a prioritization model: rank current loans by the probability they will become seriously delinquent in the near term, so that collections effort goes to the accounts most likely to benefit. The model does not decide whether to lend — origination is historical and fixed in this dataset. It decides where to look first among loans that already exist.
+## §1. Business problem
 
-**2. What decisions does the model support?**
+The bank holds a book of current consumer loans and has limited collections capacity. It needs a prioritization model: one that ranks current loans by the probability they will become seriously delinquent in the near term, so that collections effort is directed to the accounts most likely to benefit from early intervention.
 
-It states the decisions the validation supports:
+The model does **not** decide whether to lend. Origination is historical and fixed in the dataset. The model decides *where to look first* among loans that already exist.
 
-| # | Decision | Decision-maker | Frequency |
-|---|---|---|---|
+What happens without it: collections effort is allocated by days-past-due buckets alone, which react only after the first missed payment. A model that ranks by predicted default probability allows intervention before the first missed payment, when recovery is cheaper.
+
+---
+
+## §2. Decisions this validation supports
+
+This PDR defines the problem for the **validation engagement**. The model's own business purpose is stated in §1; that purpose is the object being validated. The decisions below are the decisions the *validation* informs.
+
+| ID | Decision | Decision-maker | Frequency |
+|----|----------|----------------|-----------|
 | D1 | Whether the model may be used for portfolio risk assessment | Model Risk Committee | Annual |
 | D2 | Whether the model's stated performance claim is accurate | Model owner | Once, at validation |
 | D3 | Whether the model's disparate-impact exposure is acceptable | Compliance | Once, at validation |
-| D4 | Whether the model may be used for individual loan decisions | Credit team | Not supported — see below |
 
-**3. What decisions does the model not support?** 
+---
 
-"The validation does not support: individual loan approval or rejection (the model is not calibrated for individual decisions, and the finding recommends against it); loan pricing (set by the platform's risk-based pricing engine); regulatory capital calculations; compensation or performance evaluation; any decision affecting a specific borrower without human review."
+## §3. Decisions this validation does not support
 
-**4. What is the population and unit of analysis?**
+The validation does not support, and the model is not approved for:
 
-* Population: U.S. consumer loan applicants who were approved and funded by Lending Club in the observed window (2018 snapshot in this sample).
-* Unit of analysis: One loan (one borrower-loan pair). Not the borrower — a borrower with two loans contributes two rows.
+| Decision | Why not | Owner of that decision |
+|----------|---------|------------------------|
+| Individual loan approval or rejection | The model is not calibrated for individual decisions; the validation is expected to recommend against this use. | Credit team |
+| Loan pricing | Set by the platform's risk-based pricing engine. | Pricing |
+| Regulatory capital calculations | Out of scope; no capital model is being validated. | Finance / Regulatory Reporting |
+| Compensation or performance evaluation | Not a model use. | HR |
+| Any decision affecting a specific borrower without human review | The model is a prioritization aid, not an automated decision-maker. | Credit team |
 
-**5. What is the target?**
+---
+
+## §4. Population and unit of analysis
+
+- **Population.** U.S. consumer loan applicants who were approved and funded by Lending Club in the observed window (a 2018 snapshot). The analysis sample is a 10,000-row draw from `loans_full_schema.csv` (see §8 for the data dependency).
+- **Unit of analysis.** One loan — one borrower–loan pair. Not the borrower: a borrower with two loans contributes two rows.
+
+---
+
+## §5. Target definition
 
 | Status | Class |
-|---|---|
+|--------|-------|
 | Charged Off, Late (31–120), In Grace Period, Late (16–30) | 1 — default |
 | Fully Paid, Current | 0 — performing |
 | Anything else | Excluded from training and evaluation |
 
-Threshold: 16+ days, deliberately not 30+. Rationale: collections prioritization acts at the first sign of distress; 30+ is an IFRS 9 provisioning threshold, not an operational one.
+**Threshold.** 16+ days past due, deliberately not 30+. Rationale: collections prioritization acts at the first sign of distress; 30+ is an IFRS 9 provisioning threshold, not an operational one.
 
-Class balance (this sample): 1.78% default (178 of 10,000). Severe imbalance — the model must be evaluated on precision/recall and PR-AUC, not accuracy.
+**Class balance.** The sample is severely imbalanced. *Class balance is a property of the data, recorded here because it determines the evaluation metrics; it is not an analysis result.* The model will be evaluated on precision/recall and PR-AUC, not accuracy.
 
-Documented gap: the 16+ day threshold is not IFRS 9-compliant. Recorded as Finding F-03.10 and treated as a scope restriction, not a defect — the model never claimed to be an IFRS 9 model.
+**Documented scope restriction.** The 16+ day threshold is not IFRS 9-compliant. This is a **scope restriction, not a defect**: the model never claims to be an IFRS 9 model. The restriction is recorded here so that it cannot be discovered after the fact and reframed as a finding.
 
-**6. What are the constraints?**
+---
 
-These criteria were set as the standard against which the model would be judged. The measured results against each criterion are recorded in the DCR (LC-DCR-001) and in the Validation Report (MAP-VR-LC-001), not in this PDR. The separation is deliberate: a PDR that contains its own results cannot demonstrate that the criteria were pre-registered.
+## §6. Pre-registered success criteria
 
-| Criterion | Target | Source | What "fail" would mean |
-|---|---|---|---|
-| AUC-ROC | $\ge 0.65$ | DCR §1 | Model discrimination below the pre-registered floor; deployment not justified on performance grounds alone |
-| KS statistic | $\ge 0.30$ (strong discrimination) | DCR §1 | Tail separation insufficient for the stated prioritization use |
-| Region-level DI | $\ge 0.80$ | DCR §3 FD-01 | Fairness finding; deployment blocked pending remediation |
-| Calibration (HL p) | $> 0.05$ for $\ge 3$ of 4 models | DCR §2 | Predicted probabilities not reliable for threshold-based decisions |
-| Precision at operating threshold | Reviewed against business cost, not a fixed number | DCR §1 | No fixed threshold; the analyst reviews precision against the cost of false positives and false negatives at the chosen operating point |
+These criteria are fixed **in advance** and are the standard against which the model will be judged. Measured values, pass/fail determinations, and the overall verdict are recorded downstream (see §10). The separation is deliberate: a criterion is only meaningful if it is separable from the outcome.
 
-Why the criteria are stated without measured values. A PDR's function is to fix the standard in advance. The standard is only meaningful if it is separable from the outcome. The measured values, the pass/fail determination per criterion, and the overall verdict are recorded in the DCR and the Validation Report, where they can be evaluated against this PDR without circularity.
+| Criterion | Target | What "fail" will mean |
+|-----------|--------|------------------------|
+| AUC-ROC | ≥ 0.65 | Discrimination below the pre-registered floor; deployment not justified on performance grounds alone. |
+| KS statistic | ≥ 0.30 | Tail separation insufficient for the stated prioritization use. |
+| Region-level disparate impact (DI) | ≥ 0.80 | Fairness finding; deployment blocked pending remediation. |
+| Calibration (Hosmer–Lemeshow p) | > 0.05 for at least 3 of 4 model classes | Predicted probabilities not reliable for threshold-based decisions. |
+| SHAP direction check | Sign of the top-ranked SHAP features consistent with credit-risk theory; fail on sign reversal for a pre-specified set of features | Model learned a relationship contrary to established credit-risk direction; conceptual soundness finding. |
 
-**7. Scope and exclusions**
+**Precision is deliberately not pre-registered.** Precision at the operating threshold is a business-cost decision made post hoc and recorded in the DCR. This is a known limitation of the pre-registration and is stated here rather than disguised as a criterion.
 
-**In scope**
-- Binary default prediction on the historical Lending Club sample
-- Four model classes compared under identical hyperparameters
-- Fairness testing on region as a protected-attribute proxy (accepted for internal compliance sign-off)
-- Calibration and stability assessment on the held-out set
-- SHAP-based direction check against credit-risk theory
+---
 
-**Excluded & Risk-Mitigation / Limitation Notes**
+## §7. Scope and exclusions
 
-| Exclusion | Reason & Model Risk Limitation / Risk Mitigation |
-|---|---|
-| IFRS 9 provisioning | Target threshold misaligned (16 vs 30 days); model not designed for ECL. |
-| Canadian portfolios | U.S. data only; no validation on Canadian population. |
-| Direct race/gender fairness testing | Dataset has no protected attributes; region is a proxy. **Mitigation/Limitation:** Region-level disparate impact analysis serves as an initial screen. While deemed sufficient for internal compliance sign-off, residual fair lending risk remains due to the absence of direct race/gender observation or advanced imputation (e.g., BISG). |
-| Macroeconomic stress testing | No macro factors in dataset. |
-| Time-based validation | No usable date column after leakage removal (`issue_month` removed per DS-001 §7). **Mitigation/Limitation:** Because temporal out-of-time (OOT) validation is excluded, model performance cannot be verified against economic cycle shifts. This introduces residual temporal model risk, which carries a formal model risk rating limitation in the Validation Report (MAP-VR-LC-001) and must be monitored via post-deployment drift tracking. |
-| Production scoring | The model is not approved; no scoring service exists. |
+### In scope
 
-**8. What are the key assumptions and dependencies?**
+- Binary default prediction on the historical Lending Club sample.
+- Comparison of four model classes under identical hyperparameter search budgets.
+- Fairness testing on **region** as a protected-attribute proxy (accepted for internal compliance sign-off; see the residual-risk note below).
+- Calibration and stability assessment on the held-out set.
+- SHAP-based direction check against credit-risk theory (criterion in §6).
 
-**Assumptions**
-- Historical default patterns in the Lending Club sample are representative of the operational book (notwithstanding the formal limitation regarding temporal out-of-time validation).
-- 16+ days is the operationally relevant distress threshold for collections.
-- Region is an acceptable operational proxy for protected attributes the model cannot observe, satisfying internal compliance sign-off requirements while retaining residual risk notation.
-- The four-model comparison is informative even though only one model (Random Forest) is selected.
+### Excluded
 
-**Dependencies**
+| Exclusion | Reason | Model risk limitation / mitigation |
+|-----------|--------|-------------------------------------|
+| IFRS 9 provisioning | Target threshold misaligned (16 vs 30 days); the model is not designed for expected credit loss. | Scope restriction; the model makes no IFRS 9 claim. |
+| Canadian portfolios | U.S. data only. | No validation on the Canadian population; out of scope for this engagement. |
+| Direct race/gender fairness testing | The dataset has no protected attributes; region is a proxy. | Region-level DI is an initial screen. Deemed sufficient for internal compliance sign-off, but **residual fair-lending risk remains** because race and gender are not directly observed and no imputation (e.g., BISG) is performed. |
+| Macroeconomic stress testing | No macro factors in the dataset. | Out of scope; residual macro risk is a known limitation. |
+| Time-based (out-of-time) validation | No usable date column remains after leakage removal (see DS-001 §7). | Temporal OOT validation is excluded, so performance cannot be verified against economic-cycle shifts. **This introduces residual temporal model risk**, which will carry a formal limitation in the validation report and must be monitored via post-deployment drift tracking. |
+| Production scoring | No scoring service exists; the model is not approved. | Out of scope until a deployment decision is made. |
+
+---
+
+## §8. Assumptions and dependencies
+
+### Assumptions
+
+- Historical default patterns in the Lending Club sample are representative of the operational book, notwithstanding the temporal-validation limitation in §7.
+- 16+ days past due is the operationally relevant distress threshold for collections.
+- Region is an acceptable operational proxy for protected attributes the model cannot observe — sufficient for internal compliance sign-off, with residual risk noted in §7.
+- The four-model comparison is informative regardless of which model the pre-registered criteria in §6 select.
+
+### Dependencies
 
 | Category | Dependency |
-|---|---|
-| Data | `loans_full_schema.csv` (hash `52872e7d4f8a388b`) — no substitution permitted (DS-001 §2.1) |
-| Upstream documents | DS-001 (Data Specification), MD-001 (Methodology), AS-001 (Analytical Specification), DCR (Decision Criteria), FDL (Feature Decisions) |
-| Notebooks | NB01 → NB02 → NB03 → NB04 → NB05 (in order; each notebook asserts its upstream contracts) |
-| External tools | `fairlearn` (fairness metrics), `shap` (explainability), `scikit-learn`, `xgboost`, `lightgbm` |
-| Seed | `RANDOM_STATE = 42` (AS-001 §8) — changing it invalidates all reproducibility claims |
+|----------|------------|
+| Data | `loans_full_schema.csv` (hash recorded in DS-001 §2.1) — no substitution permitted. |
+| Upstream documents | DS-001 (Data Specification), MD-001 (Methodology), AS-001 (Analytical Specification), DCR (Decision Criteria), FDL (Feature Decisions). |
+| Notebooks | NB01 → NB02 → NB03 → NB04 → NB05, in order; each notebook asserts its upstream contracts. |
+| External tools | `fairlearn` (fairness metrics), `shap` (explainability), `scikit-learn`, `xgboost`, `lightgbm`. |
+| Seed | `RANDOM_STATE = 42` (AS-001 §8); changing it invalidates all reproducibility claims. |
 
-**9. What happens if the model is wrong?**
+---
 
-**What goes wrong without it:** collections effort is allocated by days-past-due buckets alone, which react late. A model that ranks by predicted default probability lets collections intervene before the first missed payment, when recovery is cheaper. If the model is wrong due to temporal instability or proxy bias, collections resources may be misallocated, or disparate impact risks may go unmitigated in deployment.
+## §9. Failure modes and consequences
 
-**10. What this PDR does NOT contain**
+This section names what goes wrong if the model is wrong, and which named decision (§2) is affected.
 
-This PDR fixes the problem, the intended use, the population, the target, and the pre-registered success criteria. It does not decide:
+| Failure mode | Who is harmed | Decision affected | Mitigation owner |
+|--------------|---------------|-------------------|------------------|
+| Temporal instability (performance degrades across economic cycles) | Collections team (misallocated effort); borrowers (missed early intervention) | D1 | Model owner — post-deployment drift monitoring |
+| Proxy bias in region-level fairness | Borrowers in under-served regions | D3 | Compliance — residual-risk acceptance or remediation |
+| Poor calibration | Collections team (threshold-based prioritization unreliable) | D1, D2 | Model owner — recalibration before deployment |
+| Discrimination below pre-registered floor | Model Risk Committee (cannot justify deployment) | D1 | Model owner — redevelopment or retirement |
+| Model used for individual loan decisions despite §3 | Individual borrowers | — (out-of-scope use) | Credit team — usage controls and human-review requirement |
+
+---
+
+## §10. Pre-registration boundary
+
+This PDR fixes the problem, the intended use, the population, the target, the pre-registered criteria, and the scope. It does **not** decide:
 
 | Question | Where the answer lives |
-|---|---|
-| Did the model meet the success criteria? | `LC-DCR-001` (measured thresholds, pass/fail per criterion) and `MAP-VR-LC-001` (verdict) |
-| What is the model's risk rating and recommendation? | `MAP-VR-LC-001` (Validation Report, §1 and §7 — including formal limitations for temporal validation and proxy fairness) |
-| Is the model fair across protected groups? | `MAP-VR-LC-001` (§4, fairness) and the fairness validation artifact (`outputs/reports/fairness_validation.csv`) |
-| Is the model IFRS 9-compliant? | `MAP-VR-LC-001` (§2, conceptual soundness) — and the answer is that it is not, by design, because the target threshold was set for collections, not provisioning |
-| What remediation is required, by whom, and by when? | `MAP-RP-001` (Model Risk Remediation Plan) |
-| Can the model be deployed? | `MAP-VR-LC-001` (§1, §6) — the Validation Report owns the deployability determination |
+|----------|------------------------|
+| Did the model meet the success criteria? | LC-DCR-001 (measured thresholds, pass/fail per criterion) and MAP-VR-LC-001 (verdict) |
+| What is the model's risk rating and recommendation? | MAP-VR-LC-001 |
+| Is the model fair across protected groups? | MAP-VR-LC-001 (fairness section) and the fairness validation artifact |
+| Is the model IFRS 9-compliant? | MAP-VR-LC-001 (conceptual soundness) — and the answer is *no, by design*, because the target threshold was set for collections, not provisioning |
+| What remediation is required, by whom, and by when? | MAP-RP-001 (Model Risk Remediation Plan) |
+| Can the model be deployed? | MAP-VR-LC-001 (deployability determination) |
 
-The separation is deliberate. A PDR that also contains the verdict is not a PDR; it is a PDR with a Validation Report stapled to it, and a reviewer cannot tell where the pre-registration ends and the post-hoc analysis begins. This PDR ends at the pre-registration. Everything downstream is in the documents listed above.
+The separation is deliberate. This record ends at the pre-registration. Everything downstream is in the documents listed above.
+
+---
+
+## Appendix A — Teaching notes
+
+*(This appendix is commentary for instructional use and is not part of the formal record.)*
+
+- **§1** is the model of narrowing a problem until it is decidable: name the decision, name what is *not* being decided, give the operational rationale.
+- **§6** is the core lesson. Pair it with a deliberately bad PDR that contains its own AUC, and have students identify the circularity.
+- **§10** is the routing artifact. Have students fill in "where the answer lives" for a new question and check that no answer points back into the PDR.
+- **§7** teaches that an exclusion is not a free pass: every exclusion carries a named residual risk and, where applicable, a monitoring owner.
+- **§3** and **§9** together teach the distinction between a decision that is out of scope and a failure mode of an in-scope decision. The §9 table is the check: every in-scope decision should have at least one failure mode, and every failure mode should map to a decision.
+
+## Appendix B — Revision log
+
+| Version | Change |
+|---------|--------|
+| 1.0 | Initial draft. |
+| 1.2 | Restructured decisions into supported/unsupported tables; added exclusion/mitigation table. |
+| 2.0 | Removed all measured values, pass/fail language, and findings references. Folded "not supported" decisions out of the supported table into §3. Added SHAP direction criterion to §6. Recast precision as an explicit non-criterion. Rewrote §9 as a failure-mode table. Replaced the "Random Forest selected" assumption with a neutral statement. Separated teaching notes into Appendix A. |
