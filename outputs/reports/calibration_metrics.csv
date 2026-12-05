@@ -1,0 +1,5 @@
+Model,HL_Statistic,HL_p_value,HL_Bins_Used,Calibration_Slope,Calibration_Intercept,Classification,Diagnostic
+Logistic Regression,1837.7554811717232,0.0,10,1.318644317681617,-4.579899876434884,POOR,"SUSPICIOUS — HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+XGBoost,489.1662705166333,0.0,10,1.3404007224717656,-4.26688254402162,POOR,"SUSPICIOUS — HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+Random Forest,904.763884777879,0.0,10,1.6394905610148087,-4.540193696514888,POOR,"SUSPICIOUS — HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+LightGBM,547.5433095746986,0.0,10,1.2850985730631235,-4.275975694779207,POOR,"SUSPICIOUS — HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
