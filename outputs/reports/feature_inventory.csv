@@ -1,0 +1,56 @@
+Feature,Data_Type,Missing_Pct,IV,IV_Band,IV_Status,Inclusion_Decision,Exclusion_Reason,Leakage_Flag,run_id,notebook_version
+Unnamed: 0,Numeric,0.0,0.0851,moderate (0.02–0.10),ok,EXCLUDE,Rule 2: Identifier / non-modelable free-text,NO,20261203_130629,3.0
+emp_title,Categorical,8.33,0.0,low (<0.02),ok,EXCLUDE,Rule 2: Identifier / non-modelable free-text,NO,20261203_130629,3.0
+emp_length,Numeric,8.17,0.0595,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.059 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+state,Categorical,0.0,0.0548,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.055 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+homeownership,Categorical,0.0,0.047,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.047 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+annual_income,Numeric,0.0,0.0995,moderate (0.02–0.10),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+verified_income,Categorical,0.0,0.0909,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.091 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+debt_to_income,Numeric,0.24,0.1225,strong (0.10–0.30),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+annual_income_joint,Numeric,85.05,0.1371,strong (0.10–0.30),ok,EXCLUDE,"Rule 3: High missingness (85.0% > 50%, DS §7)",NO,20261203_130629,3.0
+verification_income_joint,Categorical,85.45,0.0338,moderate (0.02–0.10),ok,EXCLUDE,"Rule 3: High missingness (85.5% > 50%, DS §7)",NO,20261203_130629,3.0
+debt_to_income_joint,Numeric,85.05,0.1309,strong (0.10–0.30),ok,EXCLUDE,"Rule 3: High missingness (85.0% > 50%, DS §7)",NO,20261203_130629,3.0
+delinq_2y,Numeric,0.0,0.02,low (<0.02),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+months_since_last_delinq,Numeric,56.58,0.2273,strong (0.10–0.30),ok,EXCLUDE,"Rule 3: High missingness (56.6% > 50%, DS §7)",NO,20261203_130629,3.0
+earliest_credit_line,Numeric,0.0,0.044,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.044 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+inquiries_last_12m,Numeric,0.0,0.0308,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.031 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+total_credit_lines,Numeric,0.0,0.0965,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.096 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+open_credit_lines,Numeric,0.0,0.1044,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.104 (strong (0.10–0.30)),NO,20261203_130629,3.0
+total_credit_limit,Numeric,0.0,0.0611,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.061 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+total_credit_utilized,Numeric,0.0,0.127,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.127 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_collections_last_12m,Numeric,0.0,0.0,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+num_historical_failed_to_pay,Numeric,0.0,0.0002,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+months_since_90d_late,Numeric,77.15,0.0758,moderate (0.02–0.10),ok,EXCLUDE,"Rule 3: High missingness (77.1% > 50%, DS §7)",NO,20261203_130629,3.0
+current_accounts_delinq,Numeric,0.0,0.0,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+total_collection_amount_ever,Numeric,0.0,0.0204,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.020 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+current_installment_accounts,Numeric,0.0,0.0167,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.017 < 0.02),NO,20261203_130629,3.0
+accounts_opened_24m,Numeric,0.0,0.0365,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.037 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+months_since_last_credit_inquiry,Numeric,12.71,0.2045,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.205 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_satisfactory_accounts,Numeric,0.0,0.1131,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.113 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_accounts_120d_past_due,Numeric,3.18,0.0,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+num_accounts_30d_past_due,Numeric,0.0,0.0,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+num_active_debit_accounts,Numeric,0.0,0.0404,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.040 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+total_debit_limit,Numeric,0.0,0.1005,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.100 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_total_cc_accounts,Numeric,0.0,0.1191,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.119 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_open_cc_accounts,Numeric,0.0,0.1252,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.125 (strong (0.10–0.30)),NO,20261203_130629,3.0
+num_cc_carrying_balance,Numeric,0.0,0.0546,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.055 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+num_mort_accounts,Numeric,0.0,0.0345,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.035 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+account_never_delinq_percent,Numeric,0.0,0.0044,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.004 < 0.02),NO,20261203_130629,3.0
+tax_liens,Numeric,0.0,0.0,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.000 < 0.02),NO,20261203_130629,3.0
+public_record_bankrupt,Numeric,0.0,0.0039,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.004 < 0.02),NO,20261203_130629,3.0
+loan_purpose,Categorical,0.0,0.1116,strong (0.10–0.30),ok,INCLUDE,Survives all rules; IV 0.112 (strong (0.10–0.30)),NO,20261203_130629,3.0
+application_type,Categorical,0.0,0.0243,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.024 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+loan_amount,Numeric,0.0,0.0797,moderate (0.02–0.10),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+term,Numeric,0.0,0.0,low (<0.02),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+interest_rate,Numeric,0.0,0.5669,SUSPICIOUS (>0.50) — leakage net,ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+installment,Numeric,0.0,0.0781,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.078 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+grade,Categorical,0.0,0.4017,very strong (>0.30),ok,INCLUDE,Core factor (Rule 4 exempt),NO,20261203_130629,3.0
+sub_grade,Categorical,0.0,0.3246,very strong (>0.30),ok,INCLUDE,Survives all rules; IV 0.325 (very strong (>0.30)),NO,20261203_130629,3.0
+issue_month,Categorical,0.0,0.0546,moderate (0.02–0.10),ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
+initial_listing_status,Categorical,0.0,0.0035,low (<0.02),ok,EXCLUDE,Rule 4: Low IV (0.004 < 0.02),NO,20261203_130629,3.0
+disbursement_method,Categorical,0.0,0.044,moderate (0.02–0.10),ok,INCLUDE,Survives all rules; IV 0.044 (moderate (0.02–0.10)),NO,20261203_130629,3.0
+balance,Numeric,0.0,0.097,moderate (0.02–0.10),ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
+paid_total,Numeric,0.0,0.3611,very strong (>0.30),ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
+paid_principal,Numeric,0.0,0.6714,SUSPICIOUS (>0.50) — leakage net,ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
+paid_interest,Numeric,0.0,0.1077,strong (0.10–0.30),ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
+paid_late_fees,Numeric,0.0,0.0,low (<0.02),ok,EXCLUDE,"Rule 1: Data Leakage (post-origination, DS §5)",YES,20261203_130629,3.0
