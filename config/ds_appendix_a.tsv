@@ -1,0 +1,57 @@
+Column	Type	Role	Description
+Unnamed: 0	integer	identifier	Row index artefact; not a data field
+emp_title	string	excluded	Job title; high-cardinality free-text (Rule 2)
+emp_length	number	feature	Years in job 0-10 (10=10+); source for emp_years
+state	string	feature	Two-letter state code; region derived for fairness only
+homeownership	string	feature	MORTGAGE/RENT/OWN
+annual_income	number	feature	Self-reported annual income
+verified_income	string	feature	Verified/Source Verified/Not Verified
+debt_to_income	number	feature	Debt-to-income ratio
+annual_income_joint	number	excluded	Joint income; high-missingness (Rule 3)
+verification_income_joint	string	excluded	Joint income verification; high-missingness (Rule 3)
+debt_to_income_joint	number	excluded	Joint DTI; high-missingness (Rule 3)
+delinq_2y	number	feature	Delinquencies in last 2 years
+months_since_last_delinq	number	excluded	Months since last delinquency (leakage, DS 5)
+earliest_credit_line	number	excluded	Year of earliest credit line (Rule 4 provisional)
+inquiries_last_12m	number	feature	Credit inquiries in last 12 months
+total_credit_lines	number	excluded	Total credit lines (Rule 4 provisional)
+open_credit_lines	number	excluded	Open credit lines (Rule 4 provisional)
+total_credit_limit	number	excluded	Total available credit (Rule 4 provisional)
+total_credit_utilized	number	excluded	Total credit balance (Rule 4 provisional)
+num_collections_last_12m	number	excluded	Collections in last 12 months (Rule 4 provisional)
+num_historical_failed_to_pay	number	excluded	Derogatory public records (Rule 4 provisional)
+months_since_90d_late	number	excluded	Months since 90-days-late (leakage, DS 5)
+current_accounts_delinq	number	excluded	Currently delinquent accounts (Rule 4 provisional)
+total_collection_amount_ever	number	excluded	Total collection amount (Rule 4 provisional)
+current_installment_accounts	number	excluded	Installment accounts (Rule 4 provisional)
+accounts_opened_24m	number	excluded	New lines in last 24 months (Rule 4 provisional)
+months_since_last_credit_inquiry	number	excluded	Months since last inquiry (Rule 4 provisional)
+num_satisfactory_accounts	number	excluded	Satisfactory accounts (Rule 4 provisional)
+num_accounts_120d_past_due	number	excluded	Accounts 120d past due (Rule 4 provisional)
+num_accounts_30d_past_due	number	excluded	Accounts 30d past due (Rule 4 provisional)
+num_active_debit_accounts	number	excluded	Active bank cards (Rule 4 provisional)
+total_debit_limit	number	excluded	Total bank-card limits (Rule 4 provisional)
+num_total_cc_accounts	number	excluded	Total credit-card accounts (Rule 4 provisional)
+num_open_cc_accounts	number	excluded	Open credit-card accounts (Rule 4 provisional)
+num_cc_carrying_balance	number	excluded	Cards carrying a balance (Rule 4 provisional)
+num_mort_accounts	number	excluded	Mortgage accounts (Rule 4 provisional)
+account_never_delinq_percent	number	excluded	Percent never delinquent (Rule 4 provisional)
+tax_liens	number	excluded	Tax liens (Rule 4 provisional)
+public_record_bankrupt	number	excluded	Bankruptcies (Rule 4 provisional)
+loan_purpose	string	feature	Stated purpose
+application_type	string	feature	individual or joint
+loan_amount	number	feature	Amount borrowed; core factor
+term	number	feature	36 or 60 months; core factor
+interest_rate	number	feature	Interest rate as percentage; core factor
+installment	number	feature	Monthly payment
+grade	string	feature	Letter grade A-G; core factor; proxy note (FDL 4)
+sub_grade	string	feature	Finer grade (e.g. C3); proxy note (FDL 4)
+issue_month	string	excluded	Origination month Jan-Mar 2018 (leakage/temporal, DS 5)
+loan_status	string	target	Loan status; maps to binary target per DS 3
+initial_listing_status	string	excluded	Listing status; non-modelable administrative field (Rule 2)
+disbursement_method	string	excluded	Disbursement method; non-modelable administrative field (Rule 2)
+balance	number	excluded	Current balance; post-origination (leakage, DS 5)
+paid_total	number	excluded	Total paid; post-origination (leakage, DS 5)
+paid_principal	number	excluded	Principal paid; post-origination (leakage, DS 5)
+paid_interest	number	excluded	Interest paid; post-origination (leakage, DS 5)
+paid_late_fees	number	excluded	Late fees paid; post-origination (leakage, DS 5)

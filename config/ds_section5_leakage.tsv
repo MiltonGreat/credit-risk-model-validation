@@ -1,0 +1,7 @@
+Feature	Group
+balance	post-origination payment
+paid_total	post-origination payment
+paid_principal	post-origination payment
+paid_interest	post-origination payment
+paid_late_fees	post-origination payment
+issue_month	temporal
