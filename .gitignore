@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Environments
+venv/
+env/
+.venv/
+.env
+
+# Project data (not committed; see data/README.md)
+data/*.csv
+data/*.tsv
+data/*.xlsx
+!data/README.md
+!data/.gitkeep
+
+# Model pickles (reproducible; not committed)
+models/*.pkl
+
+# Audit logs (per-run; not committed)
+logs/*.log
+logs/*.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
