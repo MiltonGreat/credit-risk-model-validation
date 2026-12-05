@@ -18,11 +18,11 @@ International (CC BY-SA 4.0)** license. It is not relicensed under MIT.
 
 ### Option 1 — from the openintro R package
 
-# In an R session
-install.packages("openintro")
-library(openintro)
-data(loans_full_schema)
-write.csv(loans_full_schema, "data/loans_full_schema.csv", row.names = FALSE)
+- In an R session
+- install.packages("openintro")
+- library(openintro)
+- data(loans_full_schema)
+- write.csv(loans_full_schema, "data/loans_full_schema.csv", row.names = FALSE)
 
 ### Option 2 — from the OpenIntro GitHub repository
 
