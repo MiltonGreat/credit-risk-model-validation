@@ -1,0 +1,42 @@
+{
+  "run_id": "20261203_130629",
+  "notebook_version": "3.0",
+  "records": 10000,
+  "features": 57,
+  "default_rate": 0.0178,
+  "missing_columns": 10,
+  "high_missing_columns": 5,
+  "over_threshold_columns": 5,
+  "duplicates": 0,
+  "leakage_count": 6,
+  "leakage_features": [
+    "balance",
+    "issue_month",
+    "paid_interest",
+    "paid_late_fees",
+    "paid_principal",
+    "paid_total"
+  ],
+  "macro_indicators": [],
+  "data_quality_score": 58.9,
+  "data_quality_rating": "POOR",
+  "penalties": {
+    "missing": 21.1,
+    "leakage": 15,
+    "macro_gap": 5.0
+  },
+  "findings_total": 8,
+  "findings_by_severity": {
+    "HIGH": 5,
+    "MEDIUM": 2,
+    "CRITICAL": 1
+  },
+  "findings_by_status": {
+    "OPEN": 6,
+    "RESOLVED": 2
+  },
+  "suspicious_iv_features": [
+    "interest_rate",
+    "paid_principal"
+  ]
+}

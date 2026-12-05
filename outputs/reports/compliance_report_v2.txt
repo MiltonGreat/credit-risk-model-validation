@@ -1,0 +1,78 @@
+================================================================================
+COMPLIANCE REPORT
+Run ID: 20261203_142046
+Notebook Version: 3.0
+Date: 2026-12-03 14:20:49
+================================================================================
+
+SECTION 1: EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Validation verdict (inherited from NB03): APPROVE WITH CONDITIONS
+Risk score: 4 / 10   Rating: MODERATE
+Recommendation: APPROVE WITH CONDITIONS
+Components: {'Performance': 2, 'Stability': 0, 'Calibration': 2, 'Fairness': 0, 'Leakage': 0}
+Findings: 5 ({'HIGH': 4, 'MEDIUM': 1})
+
+SECTION 2: OSFI E-23
+--------------------------------------------------------------------------------
+  E-23 §3 Conceptual Soundness: PARTIALLY COMPLIANT
+    Gap: SHAP reversal for debt_to_income (F-03.05); no model meets all pre-registered criteria (F-03.07).
+    Mitigation: Close F-03.05 (investigate debt_to_income reversal) and F-03.07 (redevelop or accept performance).
+  E-23 §3 Model Performance: PARTIALLY COMPLIANT
+    Gap: KS below floor for all four models (F-03.03); aggregate HL calibration fails 0/4 models (F-03.04).
+    Mitigation: Redevelop model or accept the performance finding with documented conditions.
+  E-23 §4 Data Quality and Limitations: PARTIALLY COMPLIANT
+    Gap: No temporal validation; residual temporal model risk remains.
+    Mitigation: Post-deployment drift monitoring; documented in MAP-RP-001.
+  E-23 §5 Model Risk Governance: COMPLIANT
+  E-23 compliant sections: 1/4 (25%)
+
+SECTION 3: SR 11-7
+--------------------------------------------------------------------------------
+  SR 11-7 §III Model Development: COMPLIANT
+  SR 11-7 §IV Model Validation: COMPLIANT
+  SR 11-7 §V Ongoing Monitoring: PARTIALLY COMPLIANT
+    Gap: No temporal validation; drift monitoring depends on production data.
+  SR 11-7 compliant sections: 2/3 (67%)
+
+SECTION 4: ECOA / REGULATION B
+--------------------------------------------------------------------------------
+  ECOA Disparate Impact: COMPLIANT
+  ECOA Disparate Impact — Residual Risk Note: PARTIALLY COMPLIANT
+    Gap: Fairness PASS is indicative, not definitive; residual fair-lending risk remains (LC-A05-MD §9 M5). Region is a proxy for protected attributes not directly observed (LC-A03-DS §7).
+    Mitigation: Augment with outcome-count sufficiency in a future DCR version; monitor in production; document residual risk acceptance in MAP-RP-001.
+  ECOA Adverse Action: COMPLIANT
+  ECOA compliant sections: 2/3 (67%)
+
+SECTION 5: IFRS 9
+--------------------------------------------------------------------------------
+  IFRS 9 §5.5 Expected Credit Loss: NON-COMPLIANT
+    Gap: Out-of-scope by design.
+    Mitigation: Not applicable; the model makes no IFRS 9 claim.
+
+SECTION 6: OPEN CONDITIONS
+--------------------------------------------------------------------------------
+The following findings from the validation register are open conditions
+on the APPROVE WITH CONDITIONS verdict:
+  F-03.03 [HIGH] KS below floor (< 0.30) for 4 models (LC-G4)
+    Owner: Model Development Team   Status: OPEN
+  F-03.04 [HIGH] Aggregate HL calibration failure (4 of 4 fail, LC-G3)
+    Owner: Model Development Team   Status: OPEN
+  F-03.05 [HIGH] SHAP direction reversal for 1 top-10 features (LC-G5)
+    Owner: Model Development Team   Status: OPEN
+  F-03.07 [HIGH] No model meets all pre-registered criteria; selection rule selects none
+    Owner: Model Development Team   Status: OPEN
+
+SECTION 7: CONDITIONS AND LIMITATIONS
+--------------------------------------------------------------------------------
+The APPROVE WITH CONDITIONS verdict is conditioned on:
+  (a) Closing F-03.05 (SHAP reversal for debt_to_income).
+  (b) Closing F-03.07 (no model meets all pre-registered criteria).
+  (c) Redeveloping for calibration (F-03.04) and tail separation (F-03.03).
+  (d) Post-deployment drift monitoring (PSI is not computable in-sample).
+  (e) Residual fair-lending risk acceptance (fairness PASS is statistically
+      weak given 36 default-class observations).
+
+This report is a mapping of NB03's validation findings to compliance
+frameworks. It does not re-derive the verdict. NB03 owns the verdict;
+NB04 owns the framework mapping.

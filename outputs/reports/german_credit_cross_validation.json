@@ -1,0 +1,60 @@
+{
+  "run_id": "20261204_123329",
+  "notebook_version": "3.1",
+  "claim_tested": "Fairness profile comparison: is the German Credit dataset's famges DI profile similar to or different from the Lending Club dataset's region DI profile, under the same 4/5ths rule? This is NOT a test of mitigation transfer \u2014 no mitigation was built in this engagement, and none is applied here.",
+  "lending_club": {
+    "verdict_inherited_from": "NB03",
+    "validation_verdict": "APPROVE WITH CONDITIONS",
+    "risk_score": 4,
+    "fairness_attribute": "region",
+    "min_di": 0.9518798293161111,
+    "reference_group": "Midwest",
+    "post_mitigation_DI": null
+  },
+  "german_credit": {
+    "fairness_attribute": "famges",
+    "min_di": 0.6660583941605839,
+    "reference_group": "male_divorced_separated",
+    "n_rows": 1000,
+    "default_rate": 0.7,
+    "post_mitigation_DI": null
+  },
+  "coverage": [
+    {
+      "candidate_proxy": "famges",
+      "tested": true,
+      "rationale": "Personal status (sex/marital status). The closest the dataset has to a protected attribute; no separate race or sex field. Coded 1/2/3/4 in the German-named variant."
+    },
+    {
+      "candidate_proxy": "alter",
+      "tested": false,
+      "rationale": "Age; protected in some jurisdictions, not tested here."
+    },
+    {
+      "candidate_proxy": "gastarb",
+      "tested": false,
+      "rationale": "Foreign worker indicator; not tested here."
+    },
+    {
+      "candidate_proxy": "wohn",
+      "tested": false,
+      "rationale": "Housing; socioeconomic proxy, not tested here."
+    },
+    {
+      "candidate_proxy": "verw",
+      "tested": false,
+      "rationale": "Loan purpose; not a protected attribute."
+    }
+  ],
+  "delta_di": 0.28582143515552727,
+  "magnitude_class": "LARGE_DIRECTIONAL",
+  "direction_class": "LC_MORE_DISPARATE",
+  "direction_narrative": "The Lending Club (region) minimum DI is 0.9519; the German Credit (famges) minimum DI is 0.6661. The delta is +0.2858, classified as LARGE_DIRECTIONAL (LC_MORE_DISPARATE). Under Option C (fairness profile comparison, not mitigation transfer), the two baselines are materially different, with LC more disparate.",
+  "limitations": [
+    "German Credit is a 1,000-row UCI Statlog dataset; it is not the Lending Club book and is not a proxy for it. The comparison is between two datasets, not between two models.",
+    "famges (personal status) is the closest available proxy for a protected attribute in German Credit; it is sex/marital status, not race. No race or sex field is available separately.",
+    "The German-named variant of the dataset codes famges as 1/2/3/4 and omits the 'female: single' category present in the UCI german.data A95 encoding. The group set is therefore smaller.",
+    "No mitigation technique is applied to either dataset. The post_mitigation_DI fields are null because no mitigation was run.",
+    "The LC verdict APPROVE WITH CONDITIONS is inherited for context only; this notebook does not extend it."
+  ]
+}

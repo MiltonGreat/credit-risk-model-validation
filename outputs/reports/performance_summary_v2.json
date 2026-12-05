@@ -1,0 +1,176 @@
+{
+  "run_id": "20261203_140756",
+  "notebook_version": "3.0",
+  "authored_by": "NB03",
+  "realistic_auc": 0.6458333333333334,
+  "realistic_auc_model": "Random Forest",
+  "developer_claimed_auc": 0.865,
+  "leakage_delta": 0.21916666666666662,
+  "leakage_features_removed": [
+    "balance",
+    "issue_month",
+    "paid_interest",
+    "paid_late_fees",
+    "paid_principal",
+    "paid_total"
+  ],
+  "best_model": "Random Forest",
+  "all_models": {
+    "Logistic Regression": {
+      "AUC-ROC": 0.5990325865580448,
+      "PR-AUC": 0.07038896442197404,
+      "Brier": 0.20983547431184696,
+      "Log_Loss": 0.612265013658269,
+      "Accuracy": 0.707,
+      "Precision": 0.030716723549488054,
+      "Recall": 0.5,
+      "F1": 0.05787781350482315,
+      "Optimal_Threshold": 0.5048161067449496
+    },
+    "XGBoost": {
+      "AUC-ROC": 0.6230057705363204,
+      "PR-AUC": 0.04006161356424275,
+      "Brier": 0.07017179722236226,
+      "Log_Loss": 0.25259107033577394,
+      "Accuracy": 0.727,
+      "Precision": 0.03125,
+      "Recall": 0.4722222222222222,
+      "F1": 0.05862068965517241,
+      "Optimal_Threshold": 0.24406728148460388
+    },
+    "Random Forest": {
+      "AUC-ROC": 0.6458333333333334,
+      "PR-AUC": 0.06677848171723925,
+      "Brier": 0.11776463096136118,
+      "Log_Loss": 0.4078530459185441,
+      "Accuracy": 0.4985,
+      "Precision": 0.02644466209598433,
+      "Recall": 0.75,
+      "F1": 0.0510879848628193,
+      "Optimal_Threshold": 0.3007928004380232
+    },
+    "LightGBM": {
+      "AUC-ROC": 0.6000650599683187,
+      "PR-AUC": 0.052796051174106594,
+      "Brier": 0.0764380199407538,
+      "Log_Loss": 0.2725597718276299,
+      "Accuracy": 0.846,
+      "Precision": 0.04666666666666667,
+      "Recall": 0.3888888888888889,
+      "F1": 0.08333333333333333,
+      "Optimal_Threshold": 0.3834576973916905
+    }
+  },
+  "calibration": {
+    "Logistic Regression": {
+      "HL_p_value": 0.0,
+      "Classification": "POOR",
+      "Diagnostic": "SUSPICIOUS \u2014 HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+    },
+    "XGBoost": {
+      "HL_p_value": 0.0,
+      "Classification": "POOR",
+      "Diagnostic": "SUSPICIOUS \u2014 HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+    },
+    "Random Forest": {
+      "HL_p_value": 0.0,
+      "Classification": "POOR",
+      "Diagnostic": "SUSPICIOUS \u2014 HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+    },
+    "LightGBM": {
+      "HL_p_value": 0.0,
+      "Classification": "POOR",
+      "Diagnostic": "SUSPICIOUS \u2014 HL p-value is exactly 0 or 1. Common causes: bins with zero expected events, or test degeneracy for this model."
+    }
+  },
+  "grade_sensitivity": [
+    {
+      "Model": "Logistic Regression",
+      "With_Grade_AUC": 0.5990325865580448,
+      "Without_Grade_AUC": 0.5757524326770762,
+      "Delta_AUC": 0.0232801538809686
+    },
+    {
+      "Model": "XGBoost",
+      "With_Grade_AUC": 0.6230057705363204,
+      "Without_Grade_AUC": 0.6225531794523648,
+      "Delta_AUC": 0.00045259108395567793
+    },
+    {
+      "Model": "Random Forest",
+      "With_Grade_AUC": 0.6458333333333334,
+      "Without_Grade_AUC": 0.6252121520706042,
+      "Delta_AUC": 0.02062118126272916
+    },
+    {
+      "Model": "LightGBM",
+      "With_Grade_AUC": 0.6000650599683187,
+      "Without_Grade_AUC": 0.61408124009957,
+      "Delta_AUC": -0.014016180131251277
+    }
+  ],
+  "split": {
+    "method": "random stratified (fallback)",
+    "frozen_method_per_LC_A05_MD": "walk-forward (LC-A05-MD \u00a77)",
+    "exception_reason": "No origination-date column survives after leakage removal (issue_month is a leakage feature per LC-A03-DS \u00a75). Time-based split requires a date; random split is the disclosed fallback (LC-A03-DS \u00a76 L3, LC-A05-MD \u00a79 M1).",
+    "disclosure_anchor": "LC-A05-MD \u00a77 split exception; LC-A03-DS \u00a76 L3"
+  },
+  "does_not_contain": [
+    "risk_score",
+    "risk_rating",
+    "risk_score_components",
+    "recommendation",
+    "validation_verdict",
+    "fairness_status"
+  ],
+  "ownership_note": "authored_by is null; the verdict is authored by NB03 by applying LC-A01-PDR v2.1 \u00a76 to the independently recomputed metrics. No risk_score, risk_rating, risk_score_components, *_points, recommendation, validation_verdict, or fairness_status field is present. Enforced by the assertion below.",
+  "verdict_owner": "NB03",
+  "verdict_inherited_by": [
+    "NB04",
+    "NB05"
+  ],
+  "risk_score": 4,
+  "risk_rating": "MODERATE",
+  "recommendation": "APPROVE WITH CONDITIONS",
+  "validation_verdict": "APPROVE WITH CONDITIONS",
+  "risk_score_components": {
+    "Performance": 2,
+    "Stability": 0,
+    "Calibration": 2,
+    "Fairness": 0,
+    "Leakage": 0
+  },
+  "fairness_calibration_summary": {
+    "fairness": {
+      "status": "PASS",
+      "min_di": 0.9518798293161111,
+      "reference_group": "Midwest",
+      "reference_selection_rate": 0.5183098591549296,
+      "points": 0
+    },
+    "calibration": {
+      "status": "FAIL",
+      "n_models_passing_hl": 0,
+      "n_models": 4,
+      "points": 2
+    },
+    "shap_monotonicity": {
+      "status": "COMPUTED",
+      "reversed_features": [
+        "debt_to_income"
+      ],
+      "high_finding": true,
+      "not_evaluated": false
+    }
+  },
+  "component_provenance": {
+    "Performance": "AUC band (INVESTIGATE (0.60-0.65)) = 1 pts; KS band = 1 pts; capped at 3",
+    "Stability": "PSI not assessable (LC-A03-DS \u00a76 L3) = 0 pts",
+    "Calibration": "Aggregate HL rule: 0/4 pass; 2 pts",
+    "Fairness": "Min DI 0.9519 -> 0 pts",
+    "Leakage": "LC-G1 not fired"
+  },
+  "deployment_blocked_by_fairness": false,
+  "ks_tier_for_best_model": "BELOW FLOOR (< 0.30) \u2014 HIGH finding",
+  "shap_status": "COMPUTED"
+}

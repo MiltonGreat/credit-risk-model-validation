@@ -1,0 +1,5 @@
+Model,KS_Statistic,KS_Floor,KS_Strong,Interpretation,Performance_KS_Points,run_id,notebook_version
+Logistic Regression,0.21079429735234217,0.3,0.4,BELOW FLOOR (< 0.30) — HIGH finding,1,20261203_141716,3.1
+XGBoost,0.20389228332201853,0.3,0.4,BELOW FLOOR (< 0.30) — HIGH finding,1,20261203_141716,3.1
+Random Forest,0.2438900203665988,0.3,0.4,BELOW FLOOR (< 0.30) — HIGH finding,1,20261203_141716,3.1
+LightGBM,0.24326770762615976,0.3,0.4,BELOW FLOOR (< 0.30) — HIGH finding,1,20261203_141716,3.1

@@ -1,0 +1,32 @@
+================================================================================
+DATA QUALITY ASSESSMENT REPORT
+Run ID: 20261203_130629
+Notebook Version: 3.0
+Date: 2026-12-03 13:06:31
+================================================================================
+
+Records (post-filter):  10,000
+Features:               57
+Default rate:           1.78%
+Data Quality Score:     58.9/100 (POOR)
+
+Missing data (DS §7 exclusion threshold = 50%):
+  Columns with missing:       10
+  Columns >20% missing (diag): 5
+  Columns >50% missing (excl): 5
+  Total missing values:        42,191
+
+Leakage features (DS §5 set): 6
+  ['balance', 'issue_month', 'paid_interest', 'paid_late_fees', 'paid_principal', 'paid_total']
+
+Macro indicators present: none
+
+Findings:
+  F-01.01 [CRITICAL] Data Leakage — 6 features contain post-origination information (OPEN)
+  F-01.02 [HIGH] No Temporal Variable Audit Documented in v1.0 (RESOLVED)
+  F-01.03 [HIGH] No Feature Inventory Documented in v1.0 (RESOLVED)
+  F-01.04 [HIGH] No Macroeconomic Factors — Missing Economic Cycle Risk (OPEN)
+  F-01.05 [HIGH] Foreign Data Applicability — U.S. Data Only (OPEN)
+  F-01.06 [HIGH] IFRS 9 Staging Misalignment — 16+ Day Threshold (OPEN)
+  F-01.07 [MEDIUM] High-Missing Features Present (>20% diagnostic; >50% exclusion per DS §7) (OPEN)
+  F-01.08 [MEDIUM] emp_years Guard Hand-off (for NB02) (OPEN)

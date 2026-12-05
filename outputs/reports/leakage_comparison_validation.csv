@@ -1,0 +1,3 @@
+Version,AUC_ROC,Basis,Status,run_id,notebook_version
+with_leakage_historical,0.865,developer-claimed historical (with leakage),HISTORICAL_REFERENCE,20261203_141716,3.1
+no_leakage_current,0.6458333333333334,"held-out, no leakage (NB02 3.0)",CURRENT,20261203_141716,3.1

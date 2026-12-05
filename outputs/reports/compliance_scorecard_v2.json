@@ -1,0 +1,181 @@
+{
+  "run_id": "20261203_142046",
+  "notebook_version": "3.0",
+  "authored_by": "NB04",
+  "verdict_inherited_from": "NB03",
+  "verdict_inherited_at": "2026-12-03T14:20:50",
+  "validation_verdict": "APPROVE WITH CONDITIONS",
+  "risk_score": 4,
+  "risk_rating": "MODERATE",
+  "recommendation": "APPROVE WITH CONDITIONS",
+  "risk_score_components": {
+    "Performance": 2,
+    "Stability": 0,
+    "Calibration": 2,
+    "Fairness": 0,
+    "Leakage": 0
+  },
+  "findings_total": 5,
+  "findings_by_severity": {
+    "HIGH": 4,
+    "MEDIUM": 1
+  },
+  "findings_by_status": {
+    "OPEN": 4,
+    "RESOLVED": 1
+  },
+  "fairness_calibration_summary": {
+    "fairness": {
+      "status": "PASS",
+      "min_di": 0.9518798293161111,
+      "reference_group": "Midwest",
+      "reference_selection_rate": 0.5183098591549296,
+      "points": 0
+    },
+    "calibration": {
+      "status": "FAIL",
+      "n_models_passing_hl": 0,
+      "n_models": 4,
+      "points": 2
+    },
+    "shap_monotonicity": {
+      "status": "COMPUTED",
+      "reversed_features": [
+        "debt_to_income"
+      ],
+      "high_finding": true,
+      "not_evaluated": false
+    }
+  },
+  "osfi_e23": {
+    "status_counts": {
+      "PARTIALLY COMPLIANT": 3,
+      "COMPLIANT": 1
+    },
+    "sections": [
+      {
+        "Framework": "OSFI E-23",
+        "Requirement_ID": "E-23 \u00a73 Conceptual Soundness",
+        "Requirement": "Model is conceptually sound; relationships align with established credit-risk theory.",
+        "Status": "PARTIALLY COMPLIANT",
+        "Evidence": "SHAP monotonicity: COMPUTED; reversed features: ['debt_to_income']. Selection rule (LC-A05-MD v2.1 \u00a71): No model meets all pre-registered criteria; selection rule selects none.",
+        "Gap": "SHAP reversal for debt_to_income (F-03.05); no model meets all pre-registered criteria (F-03.07).",
+        "Mitigation": "Close F-03.05 (investigate debt_to_income reversal) and F-03.07 (redevelop or accept performance)."
+      },
+      {
+        "Framework": "OSFI E-23",
+        "Requirement_ID": "E-23 \u00a73 Model Performance",
+        "Requirement": "Model discrimination and calibration are adequate for intended use.",
+        "Status": "PARTIALLY COMPLIANT",
+        "Evidence": "AUC-ROC 0.6458 (below 0.65 floor); KS below 0.30 floor for all four models; HL p = 0.0 for all four. Risk score 4 (MODERATE); verdict APPROVE WITH CONDITIONS.",
+        "Gap": "KS below floor for all four models (F-03.03); aggregate HL calibration fails 0/4 models (F-03.04).",
+        "Mitigation": "Redevelop model or accept the performance finding with documented conditions."
+      },
+      {
+        "Framework": "OSFI E-23",
+        "Requirement_ID": "E-23 \u00a74 Data Quality and Limitations",
+        "Requirement": "Data limitations are documented and do not invalidate the model use.",
+        "Status": "PARTIALLY COMPLIANT",
+        "Evidence": "Temporal OOT validation excluded (LC-A03-DS \u00a76 L3); PSI not assessable; snapshot-horizon limitation (LC-A03-DS \u00a76 L4). LC-G6 scope guard records the split limitation (F-03.06).",
+        "Gap": "No temporal validation; residual temporal model risk remains.",
+        "Mitigation": "Post-deployment drift monitoring; documented in MAP-RP-001."
+      },
+      {
+        "Framework": "OSFI E-23",
+        "Requirement_ID": "E-23 \u00a75 Model Risk Governance",
+        "Requirement": "Model risk is governed through documented validation, independent challenge, and clear ownership.",
+        "Status": "COMPLIANT",
+        "Evidence": "Verdict authored_by=NB03; components sum to risk score (4); findings register carries 5 findings with owners. NB04 inherits the verdict without re-authoring.",
+        "Gap": "",
+        "Mitigation": ""
+      }
+    ]
+  },
+  "sr_11_7": {
+    "status_counts": {
+      "COMPLIANT": 2,
+      "PARTIALLY COMPLIANT": 1
+    },
+    "sections": [
+      {
+        "Framework": "SR 11-7",
+        "Requirement_ID": "SR 11-7 \u00a7III Model Development",
+        "Requirement": "Model development is documented, with data, methodology, and assumptions recorded.",
+        "Status": "COMPLIANT",
+        "Evidence": "Methodology documented (LC-A05-MD v2.2); data specification (LC-A03-DS v2.1); feature decision log (LC-A04-FDL v2.3); pipeline specification (LC-A06-PS v1.1).",
+        "Gap": "",
+        "Mitigation": ""
+      },
+      {
+        "Framework": "SR 11-7",
+        "Requirement_ID": "SR 11-7 \u00a7IV Model Validation",
+        "Requirement": "Validation is independent, documented, and challenges the model's conceptual soundness and performance.",
+        "Status": "COMPLIANT",
+        "Evidence": "Independent validation (NB03) recomputes every metric from stored predictions; conceptual soundness checked via SHAP monotonicity (COMPUTED); findings register records 5 findings with evidence references.",
+        "Gap": "",
+        "Mitigation": ""
+      },
+      {
+        "Framework": "SR 11-7",
+        "Requirement_ID": "SR 11-7 \u00a7V Ongoing Monitoring",
+        "Requirement": "Ongoing monitoring is planned, with documented drift and performance tracking.",
+        "Status": "PARTIALLY COMPLIANT",
+        "Evidence": "Post-deployment drift monitoring planned; PSI not computable (no date column). Temporal OOT validation excluded (LC-A03-DS \u00a76 L3).",
+        "Gap": "No temporal validation; drift monitoring depends on production data.",
+        "Mitigation": "MAP-RP-001 open item; monitor drift post-deployment."
+      }
+    ]
+  },
+  "ecoa": {
+    "status_counts": {
+      "COMPLIANT": 2,
+      "PARTIALLY COMPLIANT": 1
+    },
+    "sections": [
+      {
+        "Framework": "ECOA / Regulation B",
+        "Requirement_ID": "ECOA Disparate Impact",
+        "Requirement": "The model does not produce disparate impact on a prohibited basis; the 4/5ths rule is the screening test.",
+        "Status": "COMPLIANT",
+        "Evidence": "Region-level 4/5ths rule PASS; min DI 0.9519 (floor 0.80); reference group Midwest. Fairness component points: 0.",
+        "Gap": "",
+        "Mitigation": ""
+      },
+      {
+        "Framework": "ECOA / Regulation B",
+        "Requirement_ID": "ECOA Disparate Impact \u2014 Residual Risk Note",
+        "Requirement": "The 4/5ths test is reliable when the outcome count per group is sufficient for statistical inference.",
+        "Status": "PARTIALLY COMPLIANT",
+        "Evidence": "Region-level DI PASSES (min DI 0.9519), but total default-class observations = 36 across 2,000 rows, with N_Default as low as 4 in an eligible region. The 4/5ths test is statistically weak at this outcome density.",
+        "Gap": "Fairness PASS is indicative, not definitive; residual fair-lending risk remains (LC-A05-MD \u00a79 M5). Region is a proxy for protected attributes not directly observed (LC-A03-DS \u00a77).",
+        "Mitigation": "Augment with outcome-count sufficiency in a future DCR version; monitor in production; document residual risk acceptance in MAP-RP-001."
+      },
+      {
+        "Framework": "ECOA / Regulation B",
+        "Requirement_ID": "ECOA Adverse Action",
+        "Requirement": "Adverse action notices can be produced if required; the model is not a primary decision-maker.",
+        "Status": "COMPLIANT",
+        "Evidence": "The model is a prioritization aid, not an automated decision-maker (LC-A01-PDR \u00a73); human review is required before any borrower-affecting decision.",
+        "Gap": "",
+        "Mitigation": ""
+      }
+    ]
+  },
+  "ifrs_9": {
+    "status_counts": {
+      "NON-COMPLIANT": 1
+    },
+    "sections": [
+      {
+        "Framework": "IFRS 9",
+        "Requirement_ID": "IFRS 9 \u00a75.5 Expected Credit Loss",
+        "Requirement": "The model is usable for IFRS 9 staging and ECL calculation.",
+        "Status": "NON-COMPLIANT",
+        "Evidence": "Model uses 16+ days past due as default (LC-A01-PDR \u00a75); IFRS 9 requires 30+ days for Stage 3. The 16+ day threshold is a documented scope restriction, not a defect.",
+        "Gap": "Out-of-scope by design.",
+        "Mitigation": "Not applicable; the model makes no IFRS 9 claim."
+      }
+    ]
+  },
+  "inheritance_note": "NB04 inherits the verdict from NB03. It does not re-derive the metrics, re-author the verdict, or recompute the component points. The validation_verdict, risk_score, risk_rating, recommendation, and risk_score_components fields are copied verbatim from NB03's performance_summary_v2.json; the equality assertion in Phase 3 verified they are internally consistent."
+}
